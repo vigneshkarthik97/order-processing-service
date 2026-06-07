@@ -1,0 +1,57 @@
+# ============================================================
+# Order Service - Application Configuration
+# ============================================================
+spring:
+  application:
+    name: order-service
+
+  # ---- DataSource ----
+  datasource:
+    url: jdbc:h2:mem:orderdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  # ---- JPA / Hibernate ----
+  jpa:
+    hibernate:
+      ddl-auto: update          # auto-creates / updates schema on startup
+    show-sql: false             # set to true for SQL debug logging
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+  # ---- H2 Console (available at /h2-console) ----
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false  # restrict to localhost only
+
+# ---- Server ----
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# ---- SpringDoc / OpenAPI ----
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+# ---- Scheduling ----
+app:
+  scheduler:
+    # Interval in milliseconds for promoting PENDING → PROCESSING (default 5 minutes)
+    pending-to-processing-rate-ms: 300000
+
+# ---- Logging ----
+logging:
+  level:
+    com.peerislands.orderservice: INFO
+    org.springframework.web: WARN
